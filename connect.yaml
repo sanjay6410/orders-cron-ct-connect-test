@@ -1,0 +1,28 @@
+deployAs:
+  - name: orders-cron-ct
+    applicationType: job
+    endpoint: /job
+    properties:
+      schedule: "*/5 * * * *"
+    configuration:
+      standardConfiguration:
+        - key: CTP_REGION
+          description: Region where we should connect through API
+          required: true
+        - key: CTP_SCOPE
+          description: OAuth scopes for commercetools API access
+          required: true
+        - key: CTP_PROJECT_KEY
+          description: commercetools project key
+          required: true
+        - key: MAX_ITEMS
+          description: Maximum number of items to fetch per API request
+          default: "100"
+          required: false
+      securedConfiguration:
+        - key: CTP_CLIENT_ID
+          description: commercetools OAuth client ID
+          required: true
+        - key: CTP_CLIENT_SECRET
+          description: commercetools OAuth client secret
+          required: true
